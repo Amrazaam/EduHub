@@ -1,0 +1,5 @@
+English UI / SQL Server release candidate.
+User previously confirmed local .NET restore/build, SQL Server connection and API reads, React, instructor upload/course/quiz/admin publish and certificate end-to-end in previous version.
+New revision checks: JSX syntax parsed by TypeScript; CSS syntax parsed by PostCSS; JSON parsed; source scanned for Arabic UI labels.
+Not run: full .NET compile, npm production build (dependencies not available offline), SQL Server execution, browser visual regression, Stripe, cloud deployment.
+No claim of production-ready or live deployment.
