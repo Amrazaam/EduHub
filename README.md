@@ -1,55 +1,283 @@
-# EduHub — Online Learning Platform
+# EduHub - Online Learning Management System
 
-A full-stack DEPI learning-platform project. React + Vite frontend, ASP.NET Core MVC JSON controllers, ASP.NET Core Identity, EF Core and Microsoft SQL Server. The Arabic RTL interface uses English EduHub branding and the Tajawal web font (system fallback when offline), with an independent design inspired by the supplied Figma and EdNuva public course/teacher discovery flow, with functional controls and data-driven course statistics. The previous local version was built and exercised by the project owner: registration/login, free enrollment, lesson completion, quiz, certificate, instructor content/upload, and admin approval. This revision has not been rebuilt or run on .NET/SQL Server in the authoring environment.
+## Project Overview
 
-## Run locally on Windows
+EduHub is a full-stack Learning Management System (LMS)
+developed as a Digital Egypt Pioneers Initiative (DEPI)
+Full Stack .NET project.
 
-1. Install .NET 8 SDK (or a compatible newer SDK and .NET 8/ASP.NET 8 runtime), Node.js 22 LTS or a compatible version, SQL Server and SSMS. Use the existing SQL Server; the default here is `localhost` with Windows Authentication.
-2. Open `backend/EduHub.Web/appsettings.json` and confirm `ConnectionStrings:SqlServer` matches your instance. **Do not create a second database or run the schema script over an existing database.** EF creates a new database if it does not exist. The existing database is not deleted by this revision.
-3. Double-click `Start-EduHub.cmd` or use the commands below from the project root.
+The platform provides an Arabic RTL learning experience
+and connects students, instructors, and administrators
+through a unified web application.
 
-Backend:
+## Live Application
 
-```cmd
-dotnet restore EduHub.sln
-dotnet build EduHub.sln
-dotnet run --project backend/EduHub.Web --no-build --urls http://localhost:5080
-```
+https://eduhub-depi.somee.com
 
-Frontend (second terminal):
+## User Roles
 
-```cmd
-cd frontend
-npm install
-npm run dev
-```
+### Student
+- Registration, authentication and profile management.
+- Browse, search and discover courses.
+- Course enrollment and shopping cart.
+- Free and paid courses.
+- Stripe test-mode checkout.
+- Purchase history and receipts.
+- Video lessons and progress tracking.
+- Quizzes and assessments.
+- Notes, bookmarks and course discussions.
+- Course ratings and reviews.
+- PDF certificates and certificate verification.
 
-Open `http://127.0.0.1:5173/`. Verify `http://localhost:5080/api/health` and `/api/courses`. Keep both terminals open. Use one frontend hostname consistently.
+### Instructor
+- Create and manage courses.
+- Manage sections, lessons and educational content.
+- Upload videos and course materials.
+- Bulk content uploads.
+- Create and manage quizzes.
+- Manage announcements and discussions.
+- Monitor course activity.
 
-### Local accounts
+### Administrator
+- Manage users and platform roles.
+- Review and approve courses.
+- Manage platform content.
+- Monitor platform statistics and activity.
+- Manage administrative operations.
 
-The Development environment seeds the following accounts if missing. Password: `EduHub@2026`. These are local demonstration accounts only. Do not reuse these credentials in a publicly accessible database.
+## Technology Stack
 
-| Role | Email |
+| Component | Technology |
 |---|---|
-| Student | student@eduhub.demo |
-| Instructor | instructor@eduhub.demo |
-| Admin | admin@eduhub.demo |
+| Frontend | React, Vite, JavaScript, CSS |
+| Backend | ASP.NET Core 8 Web API |
+| Programming Language | C# |
+| Database | Microsoft SQL Server 2022 |
+| ORM | Entity Framework Core |
+| Authentication | ASP.NET Core Identity |
+| Payments | Stripe Checkout - Test Mode |
+| Cloud Storage | Backblaze B2 |
+| Storage SDK | AWS SDK for S3 |
+| Email | Gmail SMTP |
+| Video Processing | FFmpeg |
+| Video Player | Video.js |
+| Testing | xUnit |
+| Hosting | Somee, IIS |
+| Version Control | Git and GitHub |
+| CI Configuration | GitHub Actions |
 
-### Existing local data
+## Software Architecture
 
-Keep your existing SQL Server database and private App_Data/media directory. Do not translate or reset course titles; they are user data. For the smallest update, copy the frontend patch files into the current working project.
+The backend follows a layered N-Tier architecture:
 
-### Single-server local backup for the presentation
+1. Presentation / API Layer - EduHub.Web
+2. Business Logic Layer - EduHub.Services
+3. Data Access Layer - EduHub.Data
+4. Database Layer - SQL Server
 
-Stop the running backend and frontend. Run `Build-Release.cmd`, then `Run-Local-Release.cmd`. This builds React into the .NET static site and serves frontend/API on `http://localhost:5080`. It points media storage at the existing project's original App_Data/media folder. It needs the local database service. Do not expose this development setup publicly.
+The React frontend communicates with the backend
+through HTTP JSON APIs.
 
-## Deploy
+The project uses Repository, Unit of Work,
+Dependency Injection and Strategy concepts.
 
-Read [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) before uploading. Vercel hosts the React app; a separately hosted ASP.NET Core service and SQL Server are required. A public deployment cannot use your laptop's `localhost` database. The package includes a Vercel rewrite template, not a live deployment. Never commit Stripe keys, database passwords, personal uploads or a database backup. Public deployment must use HTTPS, non-default credentials and restricted access as appropriate.
+## Project Structure
 
-## Scope
+    EduHub/
+    |
+    |-- backend/
+    |   |-- EduHub.Data/
+    |   |-- EduHub.Services/
+    |   |-- EduHub.Web/
+    |
+    |-- frontend/
+    |   |-- public/
+    |   |-- src/
+    |       |-- pages/
+    |       |-- features/
+    |
+    |-- database/
+    |   |-- EduHub_SQLServer.sql
+    |   |-- Upgrade-Features.sql
+    |
+    |-- tests/
+    |   |-- EduHub.Tests/
+    |
+    |-- docs/
+    |-- .github/workflows/
+    |-- EduHub.sln
+    |-- README.md
+    |-- .gitignore
 
-[Feature status and gaps](docs/FEATURES.md) · [API](docs/API.md) · [ERD](docs/ERD.md) · [Regression checklist](docs/RELEASE-CHECKLIST.md)
+## Database
 
-Checkout is Stripe test mode only and returns an unavailable message when test checkout is not configured. There are no live charges or real payouts. Azure Blob storage and other advanced requirements are not implemented. Media is stored privately on the backend filesystem; for hosted uploads, configure a persistent directory. Password reset/email is not connected. Browser-local wishlist/cart and single-course checkout are intentional MVP limitations. Public certificates contain names, course and issue dates; use consented demo data.
+Microsoft SQL Server stores users, courses, sections,
+lessons, enrollments, progress, quizzes, purchases,
+reviews, certificates and other platform records.
+
+The database directory contains SQL schema and
+database upgrade scripts.
+
+Do not execute database creation or upgrade scripts
+against an existing database without reviewing them
+and creating a verified backup.
+
+Private database backups are not included in GitHub.
+
+## External Integrations
+
+### Stripe
+
+Handles test-mode online payments using Stripe Checkout
+and webhook-based payment confirmation.
+
+No real payments or instructor payouts are enabled.
+
+### Backblaze B2
+
+Stores educational media in a private cloud bucket.
+The backend uses authorized, time-limited signed URLs
+to provide access to protected media.
+
+### Gmail SMTP
+
+Provides email delivery for password recovery.
+SMTP credentials must be configured separately.
+
+### FFmpeg
+
+Supports video compression and thumbnail generation
+when configured in a compatible execution environment.
+
+### Somee
+
+Hosts the published ASP.NET Core application,
+React production frontend and SQL Server database.
+
+The published application uses a same-origin
+frontend and backend deployment.
+
+## Local Development
+
+### Prerequisites
+
+- Visual Studio 2022 or Visual Studio Code
+- .NET 8 SDK or compatible newer SDK
+- .NET 8 and ASP.NET Core 8 runtimes
+- Node.js 22 or compatible version
+- Microsoft SQL Server
+- SQL Server Management Studio
+- Git
+
+### 1. Clone the Repository
+
+    git clone https://github.com/Amrazaam/EduHub.git
+    cd EduHub
+
+Repository access is required while it is private.
+
+### 2. Configure the Database
+
+Review the SQL Server connection string in:
+
+    backend/EduHub.Web/appsettings.json
+
+Configure development settings and external
+integration credentials using .NET User Secrets.
+
+### 3. Run the Backend
+
+    dotnet restore EduHub.sln
+    dotnet build EduHub.sln
+    dotnet run --project backend/EduHub.Web --urls http://localhost:5080
+
+Backend URL:
+
+    http://localhost:5080
+
+Health endpoint:
+
+    http://localhost:5080/api/health
+
+### 4. Run the Frontend
+
+Open a second terminal:
+
+    cd frontend
+    npm ci
+    npm run dev
+
+Frontend URL:
+
+    http://localhost:5173
+
+Use a consistent frontend hostname during development.
+
+### 5. Run Automated Tests
+
+    dotnet test EduHub.sln
+
+## Security and Configuration
+
+Never commit:
+
+- Database passwords or private backups.
+- Stripe secret keys and webhook secrets.
+- Backblaze application keys.
+- SMTP credentials.
+- Private deployment configuration.
+- Personal user data and private media uploads.
+
+Use environment variables or .NET User Secrets
+for sensitive configuration.
+
+Configure non-default account passwords before
+allowing public access.
+
+## Documentation
+
+- [API Documentation](docs/API.md)
+- [Entity Relationship Diagram](docs/ERD.md)
+- [Feature Documentation](docs/FEATURES.md)
+- [Deployment Documentation](docs/DEPLOYMENT.md)
+- [Source Code Map](docs/FINAL-CODE-MAP.md)
+- [Integration Documentation](docs/FINAL-INTEGRATIONS.md)
+- [Validation Documentation](docs/FINAL-VALIDATION.md)
+- [Final Checklist](docs/FINAL-CHECKLIST.md)
+
+Some historical documents describe earlier project
+versions or alternative deployment approaches.
+
+## Current Project Status
+
+- Backend and frontend implemented.
+- SQL Server database configured.
+- Application deployed online.
+- Backblaze B2 integration configured.
+- Stripe test-mode checkout configured and exercised.
+- Gmail SMTP integration configured.
+- Source code uploaded to GitHub.
+- Previous automated test run: 8 tests passed.
+
+## Current Limitations
+
+- Payments operate in Stripe test mode only.
+- Azure and Vercel are not the active hosting services.
+- FFmpeg processing is not enabled on the hosted server.
+- End-to-end password recovery email delivery requires
+  final verification.
+- Additional administrator management is pending.
+- Full regression testing and production security
+  hardening remain pending.
+- Production configuration and private database
+  backups must be provided separately.
+- The reorganized source directory has not yet been
+  rebuilt and fully regression-tested.
+
+## Development Team
+
+Developed as a DEPI Full Stack .NET training project.
+
+## Project Purpose
+
+Educational and demonstration purposes.
