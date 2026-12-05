@@ -1,3 +1,5 @@
+> **Historical reference.** This file describes an earlier development stage. For the current source, deployment and verification status, see [FINAL-START-HERE.md](FINAL-START-HERE.md). Do not apply old patches or treat older limitations/test results as current.
+
 # Arabic UI update — EduHub
 
 The original Arabic user flows and SQL Server schema are retained. The UI patch includes only frontend/index.html, frontend/src/main.jsx, frontend/src/style.css, and frontend/public/eduhub-logo.webp. Stop the frontend, back up these files, copy the frontend folder contents into the existing frontend folder (merge, do not delete other files), and run npm run dev. Keep the backend and the original database/media. There are no new npm dependencies.

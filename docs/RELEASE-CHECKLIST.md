@@ -1,3 +1,5 @@
+> **Historical reference.** This file describes an earlier development stage. For the current source, deployment and verification status, see [FINAL-START-HERE.md](FINAL-START-HERE.md). Do not apply old patches or treat older limitations/test results as current.
+
 # Release regression checklist
 
 Previous build and end-to-end local happy path were reported successful by the user. This new release changes the interface, seed strings, payment availability, and hosting config; all checks below must be rerun before release.

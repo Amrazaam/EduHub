@@ -1,28 +1,27 @@
-# Acceptance checks (not yet executed)
+# Acceptance checklist - deferred testing
 
-Run local Build-Updated.ps1 and check npm audit first. Test with isolated demo accounts and sample course videos. Record expected and actual results, evidence and fixes.
+Do not treat source inspection as a passed test. Record date, environment, expected/actual result and evidence when the team resumes testing. Use isolated demo accounts and non-personal sample data; do not overwrite the hosted database.
 
-| Scenario | Expected result |
-|---|---|
-| Register/login/logout | Valid account logs in; wrong password rejected |
-| Student opens admin or instructor API | 403, no changes |
-| Instructor edits another instructor's course | 403/404, no changes |
-| Disable an account | Cannot log in; old session invalidated after validation interval |
-| Reset password from admin | New generated password works; old password rejected |
-| Forgot password | Local .eml or configured real SMTP link works once within validity |
-| Course create, edit, draft, review, publish | Only intended role can publish |
-| Bulk upload, valid and bad files | Upload valid media; rejected files shown and retryable |
-| Private Blob | Public anonymous access denied; authorized playback works |
-| FFmpeg | MP4 generated, cover generated if missing, invalid file rejected |
-| Cart, discounts, free enrollment | Server quote correct; duplicate enrollment rejected |
-| Stripe test checkout multi-course | Paid webhook creates enrollment; failed/expired not enrolled |
-| Invalid Stripe signature | Webhook rejected; no enrollment |
-| Duplicate Stripe event | No duplicate enrollment/payment changes |
-| Quiz types and answers | Server grades each type; no answer key in question response |
-| Notes, bookmark, Q&A, announcement | Saved, permission checked, notification generated |
-| Certificate | Completion and pass rules; PDF Arabic/English visually verified; public verify route |
-| Review voting | Correct count, duplicates prevented |
-| Admin analytics and report | Values match recorded payments; CSV opens correctly |
-| Vercel/Azure | HTTPS, auth cookie and CSRF, API proxy, public certificate links, private videos |
+| Scenario | Expected result | Current evidence |
+|---|---|---|
+| Rebuild reorganized root | .NET/npm build and tests succeed | Pending; earlier 8 tests passed |
+| Registration/login/logout | Valid account accepted, invalid rejected | Baseline reported |
+| Role/ownership attacks | Unauthorized role or another instructor denied | Pending |
+| Admin account controls | Only non-admin Student/Instructor changes; reauthentication | Pending |
+| Admin reset/change | Valid reauth, old password invalidated | Pending |
+| Password recovery | Real email delivered, reset token expires and cannot be reused | Pending |
+| Course authoring/approval | Draft -> Pending -> Published with correct roles | Baseline reported |
+| Reorder/bulk upload | Correct order, invalid media rejected | Pending |
+| Private B2 access | Anonymous bucket read denied; authorized playback works | Playback reported; negative test pending |
+| Local FFmpeg | MP4 output and cover when configured | Local upload reported; verify output |
+| Hosted FFmpeg | Currently disabled; direct validated upload | Known limitation |
+| Multi-course coupon | Correct server total, no duplicates | Pending |
+| Stripe sandbox | Paid completion enrolls; expiration/cancel behavior correct | Paid demo reported; other paths pending |
+| Invalid/replayed webhook | Bad signatures rejected, no duplicate enrollment | Pending |
+| Quiz types | Correct server grading, no leaked answer key | Baseline quiz reported; all types pending |
+| Notes/bookmarks/Q&A | Data persists, correct access and notification | Pending |
+| Certificate PDF | Correct student/course, rendering and verification | Demo reported; full rendering/privacy pending |
+| Reviews/analytics | Votes and analytics match database records | Pending |
+| Somee HTTPS | HTTPS enforced; auth cookies work; cert validation correct | HTTPS liveness reported; hardening pending |
 
-Open limitations: advanced analytics/reporting, refunds and real financial accounting, full video job queue, verified watch-time, every possible input/role edge case, full accessibility/security review and complete API documentation/manual/presentation. Do not label as production ready until verified. Confirm any deviations from the official technology list with the supervisor.
+Release blockers for production: default credentials, HTTPS enforcement, SQL TLS certificate validation, full regression/security/privacy review, SMTP delivery, and hosted operational limits. This is a training demo, not a production-ready claim.

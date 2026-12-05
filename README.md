@@ -19,7 +19,7 @@ https://eduhub-depi.somee.com
 ### Student
 - Registration, authentication and profile management.
 - Browse, search and discover courses.
-- Course enrollment and shopping cart.
+- Course enrollment and browser-local shopping cart/favorites.
 - Free and paid courses.
 - Stripe test-mode checkout.
 - Purchase history and receipts.
@@ -164,7 +164,7 @@ frontend and backend deployment.
 - Visual Studio 2022 or Visual Studio Code
 - .NET 8 SDK or compatible newer SDK
 - .NET 8 and ASP.NET Core 8 runtimes
-- Node.js 22 or compatible version
+- Node.js 24 (CI version) or compatible version
 - Microsoft SQL Server
 - SQL Server Management Studio
 - Git
@@ -184,6 +184,9 @@ Review the SQL Server connection string in:
 
 Configure development settings and external
 integration credentials using .NET User Secrets.
+The tracked Demo:Seed flag is false. Use unique private bootstrap
+credentials only for a new isolated demo database; do not reset
+existing accounts or enable seeding on the hosted database.
 
 ### 3. Run the Backend
 
@@ -245,8 +248,8 @@ allowing public access.
 - [Validation Documentation](docs/FINAL-VALIDATION.md)
 - [Final Checklist](docs/FINAL-CHECKLIST.md)
 
-Some historical documents describe earlier project
-versions or alternative deployment approaches.
+[Start here](docs/FINAL-START-HERE.md) for the current documentation.
+Historical documents are labelled and remain for reference.
 
 ## Current Project Status
 
@@ -267,6 +270,10 @@ versions or alternative deployment approaches.
 - End-to-end password recovery email delivery requires
   final verification.
 - Additional administrator management is pending.
+- Cart and favorites remain browser-local; purchases and enrollments
+  are persisted on the server.
+- The webhook handles paid completed and expired sessions only.
+- HTTPS enforcement and hosted SQL certificate validation remain pending.
 - Full regression testing and production security
   hardening remain pending.
 - Production configuration and private database

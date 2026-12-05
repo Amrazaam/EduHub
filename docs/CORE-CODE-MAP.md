@@ -1,3 +1,5 @@
+> **Historical reference.** This file describes an earlier development stage. For the current source, deployment and verification status, see [FINAL-START-HERE.md](FINAL-START-HERE.md). Do not apply old patches or treat older limitations/test results as current.
+
 > Historical Core Update notes. For this cumulative version, see FINAL-CODE-MAP.md and FINAL-CHECKLIST.md.
 
 # Code map — explain the project in the discussion

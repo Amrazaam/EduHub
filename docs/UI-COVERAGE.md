@@ -1,3 +1,5 @@
+> **Historical reference.** This file describes an earlier development stage. For the current source, deployment and verification status, see [FINAL-START-HERE.md](FINAL-START-HERE.md). Do not apply old patches or treat older limitations/test results as current.
+
 # EduNova PDF design → EduHub React
 
 Reference: uploaded **EduNova - Learning Platform.pdf**, 29 pages. App uses the English EduHub logo with Arabic RTL interface. The logo appears in the header, footer, authentication, dashboard and certificates. Tajawal is loaded from Google Fonts, with local fallback. Purple #5143e8, navy #1d1b48, lavender-gray backgrounds, RTL text and navigation, gradient course cards, white panels and responsive mobile navigation follow the reference design system. Actual implementation is an adaptation; original Figma component assets/fonts were not exported. Font fallback is used if Google Fonts is unavailable.
