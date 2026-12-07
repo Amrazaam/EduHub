@@ -23,11 +23,44 @@ BEGIN
     EXEC sys.sp_executesql @dropSql;
 END;
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID('dbo.Payments') AND name='IX_Payments_StripeSessionId_CourseId') CREATE UNIQUE INDEX IX_Payments_StripeSessionId_CourseId ON dbo.Payments(StripeSessionId,CourseId);
-IF OBJECT_ID('dbo.Coupons','U') IS NULL CREATE TABLE dbo.Coupons (Code nvarchar(40) NOT NULL PRIMARY KEY, [Percent] int NOT NULL, Active bit NOT NULL);
-IF OBJECT_ID('dbo.LessonNotes','U') IS NULL CREATE TABLE dbo.LessonNotes (StudentId nvarchar(128) NOT NULL, LessonId int NOT NULL, [Text] nvarchar(max) NOT NULL, Bookmarked bit NOT NULL, PRIMARY KEY(StudentId,LessonId));
-IF OBJECT_ID('dbo.CoursePosts','U') IS NULL CREATE TABLE dbo.CoursePosts (Id int IDENTITY PRIMARY KEY, CourseId int NOT NULL, AuthorId nvarchar(128) NOT NULL REFERENCES dbo.AspNetUsers(Id), Kind nvarchar(max) NOT NULL, ParentId int NULL, [Text] nvarchar(max) NOT NULL, CreatedAt datetime2 NOT NULL);
-IF OBJECT_ID('dbo.ReviewVotes','U') IS NULL CREATE TABLE dbo.ReviewVotes (ReviewId int NOT NULL, StudentId nvarchar(128) NOT NULL, PRIMARY KEY(ReviewId,StudentId));
-IF OBJECT_ID('dbo.LearningNotifications','U') IS NULL CREATE TABLE dbo.LearningNotifications (Id int IDENTITY PRIMARY KEY, StudentId nvarchar(128) NOT NULL, [Text] nvarchar(max) NOT NULL, [Read] bit NOT NULL, CreatedAt datetime2 NOT NULL);
+-- Define the Coupons table and its constraints.
+IF OBJECT_ID('dbo.Coupons','U') IS NULL CREATE TABLE dbo.Coupons (
+    Code nvarchar(40) NOT NULL PRIMARY KEY,
+    [Percent] int NOT NULL,
+    Active bit NOT NULL
+);
+-- Define the LessonNotes table and its constraints.
+IF OBJECT_ID('dbo.LessonNotes','U') IS NULL CREATE TABLE dbo.LessonNotes (
+    StudentId nvarchar(128) NOT NULL,
+    LessonId int NOT NULL,
+    [Text] nvarchar(max) NOT NULL,
+    Bookmarked bit NOT NULL,
+    PRIMARY KEY(StudentId,LessonId)
+);
+-- Define the CoursePosts table and its constraints.
+IF OBJECT_ID('dbo.CoursePosts','U') IS NULL CREATE TABLE dbo.CoursePosts (
+    Id int IDENTITY PRIMARY KEY,
+    CourseId int NOT NULL,
+    AuthorId nvarchar(128) NOT NULL REFERENCES dbo.AspNetUsers(Id),
+    Kind nvarchar(max) NOT NULL,
+    ParentId int NULL,
+    [Text] nvarchar(max) NOT NULL,
+    CreatedAt datetime2 NOT NULL
+);
+-- Define the ReviewVotes table and its constraints.
+IF OBJECT_ID('dbo.ReviewVotes','U') IS NULL CREATE TABLE dbo.ReviewVotes (
+    ReviewId int NOT NULL,
+    StudentId nvarchar(128) NOT NULL,
+    PRIMARY KEY(ReviewId,StudentId)
+);
+-- Define the LearningNotifications table and its constraints.
+IF OBJECT_ID('dbo.LearningNotifications','U') IS NULL CREATE TABLE dbo.LearningNotifications (
+    Id int IDENTITY PRIMARY KEY,
+    StudentId nvarchar(128) NOT NULL,
+    [Text] nvarchar(max) NOT NULL,
+    [Read] bit NOT NULL,
+    CreatedAt datetime2 NOT NULL
+);
 COMMIT TRANSACTION;
 END TRY
 BEGIN CATCH
