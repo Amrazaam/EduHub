@@ -1,6 +1,6 @@
 # Database design - current EF model
 
-The current model contains 25 application and Identity tables (20 baseline tables plus five feature tables). This is a source-derived logical inventory, not a live database inspection. See `backend/EduHub.Data/Entities.cs`, `FeatureEntities.cs`, `database/EduHub_SQLServer.sql`, and `database/Upgrade-Features.sql`.
+The current model contains 24 application and Identity tables (19 baseline tables plus five feature tables). This is a source-derived logical inventory, not a live database inspection. See `backend/EduHub.Data/Entities.cs`, `FeatureEntities.cs`, `EduHub_SQLServer.sql`, and `Upgrade-Features.sql`.
 
 ```mermaid
 erDiagram
@@ -58,3 +58,6 @@ The following table includes logical reference columns. Not every reference is a
 `EduHub_SQLServer.sql` is a baseline script. `Upgrade-Features.sql` adds question fields and five tables, replaces single-session uniqueness with composite session/course uniqueness, and uses a transaction. It is guarded to run on the existing database named EduHub. Back up and review before running. It is not a general migration system. `Seed.Initialize` uses EF EnsureCreated (new databases only) and ensures roles; it does not upgrade a pre-existing schema. The `--write-sql` option exports the current EF create script without connecting to the database. The hosted database must be backed up independently; the local backup is not current hosted data.
 
 Amounts are stored as integer minor units; course prices use decimal(12,2). SQL Server uses Unicode strings and UTC timestamps in application logic. Key uniqueness and restricted deletion preserve selected historical relationships; feature-table logical references should not be described as fully enforced FK constraints.
+
+
+See [ERD.pdf](ERD.pdf) for the diagram. Start a new empty database using EF EnsureCreated, or run the baseline then the additive SQL script in SSMS; do not combine both approaches on an existing database. The scripts are not a live database backup. To export the current EF schema without connecting, run `dotnet run --project backend/EduHub.Web -- --write-sql` from the repository root.

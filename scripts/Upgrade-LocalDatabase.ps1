@@ -1,6 +1,7 @@
 # Windows PowerShell 5.1; local SQL Server, Windows Authentication only.
 $ErrorActionPreference='Stop'
-$cfg = Get-Content (Join-Path $PSScriptRoot 'backend/EduHub.Web/appsettings.json') -Raw | ConvertFrom-Json
+$root = Split-Path -Parent $PSScriptRoot
+$cfg = Get-Content (Join-Path $root 'backend/EduHub.Web/appsettings.json') -Raw | ConvertFrom-Json
 $cs = [System.Data.SqlClient.SqlConnectionStringBuilder]::new([string]$cfg.ConnectionStrings.SqlServer)
 if ($cs.DataSource -notin @('localhost','.','(local)') -or $cs.InitialCatalog -ne 'EduHub' -or !$cs.IntegratedSecurity) { throw 'This helper is for the known local EduHub database only. Use SSMS for any other configuration.' }
 $connection = [System.Data.SqlClient.SqlConnection]::new($cs.ConnectionString)
@@ -18,6 +19,6 @@ try {
     Execute-Sql "BACKUP DATABASE [EduHub] TO DISK=N'$safe' WITH COPY_ONLY, CHECKSUM;"
     Execute-Sql "RESTORE VERIFYONLY FROM DISK=N'$safe' WITH CHECKSUM;"
     Write-Host "Verified backup: $file"
-    Execute-Sql (Get-Content (Join-Path $PSScriptRoot 'database/Upgrade-Features.sql') -Raw)
+    Execute-Sql (Get-Content (Join-Path $root 'database/Upgrade-Features.sql') -Raw)
     Write-Host 'Database upgrade complete. Existing records preserved by the additive SQL script.'
 } finally { $connection.Dispose() }

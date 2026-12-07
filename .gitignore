@@ -1,87 +1,38 @@
-**/bin/
-**/obj/
-.vs/
-node_modules/
-frontend/dist/
-release/
-backend/EduHub.Web/wwwroot/
-backend/EduHub.Web/App_Data/*.db*
-backend/EduHub.Web/App_Data/media/*
-!backend/EduHub.Web/App_Data/media/demo.mp4
-*.user
-.env*
-appsettings.Local.json
-
-*.bak
-*.mdf
-*.ldf
+# Local-only configuration and release artifacts
+/.local/
+**/secrets.json
+**/.env*
+**/appsettings.Development.json
+**/appsettings.Production.json
+**/appsettings.Local.json
+**/appsettings.*.local.json
+**/web.config
 *.pfx
 *.pem
 *.publishsettings
-**/appsettings.Local.json
-.vercel/
-**/appsettings.Development.json
-**/appsettings.*.local.json
-release-backend/
-
-# Build files
-bin/
-obj/
-.vs/
-node_modules/
-dist/
-TestResults/
-
-# Private configuration
-secrets.json
-appsettings.Production.json
-.env
-.env.*
-*.user
-*.publishsettings
 *.pubxml.user
+*.user
 
-# Database and backup files
-*.bak
-*.mdf
-*.ldf
-*.zip
-
-# Uploaded media
-**/App_Data/media/
-**/App_Data/logs/
-
-# Debug files
-*.pdb
-
-
-# EduHub local-only files
-/.local/
+# Build output and IDE files
 **/bin/
 **/obj/
 **/node_modules/
 **/.vs/
 **/TestResults/
-/frontend/dist/
+**/dist/
+/release/
+/release-backend/
 /backend/EduHub.Web/wwwroot/
-**/appsettings.Production.json
-**/appsettings.Local.json
-**/secrets.json
-**/.env*
+.vercel/
+*.pdb
+*.suo
+
+# Private data and backups
 *.bak
 *.mdf
 *.ldf
-*.pdb
 *.zip
-*.pfx
-*.pem
-*.publishsettings
-*.pubxml.user
-*.user
+**/App_Data/*.db*
 **/App_Data/logs/
-**/App_Data/media/
-
-# Verified bundled demo only
-!/backend/EduHub.Web/App_Data/media/
 /backend/EduHub.Web/App_Data/media/*
 !/backend/EduHub.Web/App_Data/media/demo.mp4
