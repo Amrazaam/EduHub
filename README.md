@@ -35,7 +35,7 @@ EduHub/
   database/        SQL scripts, ERD and schema notes
   docs/            Submission report, API, presentation, UML, infographic and guide
   tests/           xUnit project and acceptance test plan
-  scripts/         Local startup, local database upgrade, release packaging
+  scripts/         Separate one-click backend and frontend launchers
   .github/         CI workflow
   EduHub.sln       Backend solution
   README.md        Setup and submission index
@@ -63,7 +63,7 @@ try {
 
 Start once to create demo accounts and content, then disable seeding: `dotnet user-secrets set Demo:Seed false --project backend/EduHub.Web`. Seeding does not reset existing accounts. Never enable this flag on the live database. See [technical guide](docs/Technical_Guide.md) for private integration keys.
 
-4. Double-click `scripts/Start-EduHub.cmd` or run manually:
+4. Double-click `scripts/Start-Backend.cmd`, then `scripts/Start-Frontend.cmd`, or run manually:
 
 ```powershell
 dotnet restore EduHub.sln
@@ -98,7 +98,7 @@ The xUnit project is separate from the solution. Eight tests passed in an earlie
 
 ## Team updates and deployment
 
-Use feature branches and pull requests; review/merge into main, then package the release with `scripts/Deploy-Update.ps1`. See the [technical guide](docs/Technical_Guide.md) for the exact parameters, backups, HTTPS upload, rollback and schema precautions. Do not overwrite live SQL data or private IIS settings. The helper prepares a package, not an automatic deployment.
+Use feature branches and pull requests; review/merge into main, then follow the manual release procedure in the [technical guide](docs/Technical_Guide.md) for backups, HTTPS upload, rollback and schema precautions. Do not overwrite live SQL data or private IIS settings. Deployment is manual; CI does not deploy to Somee.
 
 ## Security and known limitations
 

@@ -37,7 +37,7 @@ ASP.NET Core -> Backblaze B2, Stripe sandbox, Gmail SMTP. The browser follows au
 
 ### Build a release after a team merge
 
-From the repository root, run `powershell -ExecutionPolicy Bypass -File scripts/Deploy-Update.ps1 -LastDeployedCommit <verified-live-commit>`. The helper requires the private `.local/web.config`, a clean main branch, correct origin, and a known live baseline. Do not guess the live commit. It runs the explicit xUnit project and React build, validates the publish layout and writes a ZIP under `.local/deploy/`. It does not upload or run SQL. The existing IIS private configuration is deliberately excluded. Back up hosted files and database, then use the HTTPS Somee File Manager to stop the site, upload/overwrite the package, preserve private web.config, and restart. Verify health, catalog and authentication. If the update fails, restore the verified previous publish files; handle schema changes independently. Never restore the old local database over live data. Save the deployed commit in `.local/last-deployed.txt` only after successful checks. FTPS was rejected by the host; do not use unencrypted FTP with control-panel credentials.
+Use the manual deployment procedure above. Build and test the backend and frontend before publishing. Keep private IIS configuration outside Git, back up the hosted files and database, and upload the validated package using the HTTPS Somee File Manager. Preserve the private web.config. Verify health, catalog and authentication; roll back to the previous verified publish files if needed. Handle database schema changes separately. Never overwrite hosted data with a local backup.
 
 ## Integration configuration - current release
 
